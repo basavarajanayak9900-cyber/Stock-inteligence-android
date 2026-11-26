@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{background:#172438;padding:20px}
+h2{margin:0;color:#43d9a3}
+.container{padding:16px}
+.card{background:#1d2b40;padding:16px;margin:12px 0;border-radius:12px}
+.price{font-size:27px;font-weight:bold}
+.green{color:#32d296}
+.red{color:#ff6878}
+button{padding:13px;border:0;border-radius:8px;font-weight:bold;margin:5px}
+.buy{background:#19a974;color:white}
+.sell{background:#e34e60;color:white}
+select{padding:12px;border-radius:8px;width:100%}
+small{color:#aab7c8}
+</style>
+</head>
+<body>
+<header>
+<h2>📈 STOCK INTELLIGENCE</h2>
+<p>ಕನ್ನಡ Stock Market Analysis</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h3>Market Dashboard</h3>
+<label>Index ಆಯ್ಕೆಮಾಡಿ</label>
+<select id="market">
+<option>NIFTY 50</option>
+<option>BANK NIFTY</option>
+</select>
+<p class="price" id="price">26,200.00</p>
+<p class="green">▲ Demo Market Data</p>
+<small>ಇವು ಮಾದರಿ ಬೆಲೆಗಳು. Live Data ಅಲ್ಲ.</small>
+</div>
+
+<div class="card">
+<h3>Options Analysis</h3>
+<select id="option">
+<option>CALL OPTION (CE)</option>
+<option>PUT OPTION (PE)</option>
+</select>
+<p>Strike Price</p>
+<input id="strike" type="number" placeholder="Strike Price">
+<p>Entry Price</p>
+<input id="entry" type="number" placeholder="Entry Price">
+<p>Stop Loss</p>
+<input id="sl" type="number" placeholder="Stop Loss">
+<p>Target</p>
+<input id="target" type="number" placeholder="Target">
+<br><br>
+<button class="buy" onclick="signal()">BUY SIGNAL</button>
+<button class="sell" onclick="clearData()">RESET</button>
+<h3 id="result">Analysis Result</h3>
+</div>
+
+<div class="card">
+<h3>Trading Tools</h3>
+<p>✔ CE / PE Analysis</p>
+<p>✔ Entry Price</p>
+<p>✔ Stop Loss</p>
+<p>✔ Target Price</p>
+<p>✔ Risk Management</p>
+</div>
+
+<div class="card">
+<h3>Broker Integration</h3>
+<p>5paisa API – ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸಂಪರ್ಕಿಸಲಾಗುವುದು.</p>
+<small>ಈಗ ಯಾವುದೇ ನೈಜ ಆರ್ಡರ್ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.</small>
+</div>
+</div>
+
+<script>
+function signal(){
+let strike=document.getElementById("strike").value;
+let entry=Number(document.getElementById("entry").value);
+let sl=Number(document.getElementById("sl").value);
+let target=Number(document.getElementById("target").value);
+let type=document.getElementById("option").value;
+if(!strike||!entry||!sl||!target){
+alert("ಎಲ್ಲಾ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ");
+return;
+}
+if(entry<=0||sl<=0||target<=0){
+alert("ಸರಿಯಾದ ಬೆಲೆಗಳನ್ನು ನಮೂದಿಸಿ");
+return;
+}
+document.getElementById("result").innerHTML=
+type+"<br>Strike: "+strike+
+"<br>Entry: ₹"+entry+
+"<br>Stop Loss: ₹"+sl+
+"<br>Target: ₹"+target+
+"<br>Risk/Reward: "+(Math.abs(entry-sl)>0?
+(Math.abs(target-entry)/Math.abs(entry-sl)).toFixed(2):"N/A");
+}
+function clearData(){
+["strike","entry","sl","target"].forEach(id=>
+document.getElementById(id).value="");
+document.getElementById("result").innerHTML="Analysis Result";
+}
+</script>
+</body>
+</html>
